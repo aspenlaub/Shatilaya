@@ -2,6 +2,8 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Aspenlaub.Net.GitHub.CSharp.Fusion;
+using Aspenlaub.Net.GitHub.CSharp.Krus.Components;
+using Aspenlaub.Net.GitHub.CSharp.Krus.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Shatilaya.Components;
@@ -17,6 +19,7 @@ public class SolutionCakeConverterTest {
     [TestMethod]
     public async Task CanConvertSolutionCakes() {
         IContainer container = FusionContainerBuilder.CreateContainerUsingFusionNuclideProtchAndGitty("Shatilaya");
+        new BugChaser().MakeChaseLogEntry(nameof(CanConvertSolutionCakes));
         var errorsAndInfos = new ErrorsAndInfos();
         string folderName = (await container.Resolve<IFolderResolver>().ResolveAsync("$(GitHub)", errorsAndInfos)).FullName + '\\';
         Assert.IsEmpty(errorsAndInfos.Errors, errorsAndInfos.ErrorsToString());

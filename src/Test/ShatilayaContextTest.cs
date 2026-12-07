@@ -2,9 +2,11 @@
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Aspenlaub.Net.GitHub.CSharp.Krus.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Nuclide.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Extensions;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Interfaces;
+using Autofac;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Aspenlaub.Net.GitHub.CSharp.Shatilaya.Test;
@@ -13,6 +15,7 @@ namespace Aspenlaub.Net.GitHub.CSharp.Shatilaya.Test;
 public class ShatilayaContextTest : ShatilayaTestBase {
     [TestMethod]
     public async Task CanCreateShatilayaContext() {
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanCreateShatilayaContext));
         IFolder folder = PakledTarget.Folder();
         var cakeArguments = new Dictionary<string, string> {
             [ "repository" ] = folder.FullName,

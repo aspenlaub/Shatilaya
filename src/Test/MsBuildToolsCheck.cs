@@ -2,6 +2,8 @@
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Aspenlaub.Net.GitHub.CSharp.Krus.Components;
+using Aspenlaub.Net.GitHub.CSharp.Krus.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Components;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Seoa.Extensions;
@@ -19,7 +21,8 @@ public class MsBuildToolsCheck  {
             "2022", "18"
         ];
 
-        IContainer container = new ContainerBuilder().UsePeghWithoutCsLambdaCompiler("Shatilaya").Build();
+        IContainer container = new ContainerBuilder().UsePeghWithoutCsLambdaCompiler("Shatilaya").UseKrus("Shatilaya").Build();
+        container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(MsBuildToolsVersionsAreKnown));
         var errorsAndInfos = new ErrorsAndInfos();
         IFolder visualStudioFolder = await container.Resolve<IFolderResolver>().ResolveAsync("$(VisualStudio)", errorsAndInfos);
         Assert.That.ThereWereNoErrors(errorsAndInfos);

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Aspenlaub.Net.GitHub.CSharp.Krus.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Extensions;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Interfaces;
@@ -20,6 +21,7 @@ namespace Aspenlaub.Net.GitHub.CSharp.Shatilaya.Test;
 public class ShatilayaCommandLineTest : ShatilayaTestBase {
     [TestMethod]
     public async Task CanCleanRestorePull() {
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanCleanRestorePull));
         PutTogetherRunnerArguments("CleanRestorePull", nameof(CanCleanRestorePull),
             out string executableFullName, out string arguments, out Folder workingFolder);
         IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
@@ -38,6 +40,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
 
     [TestMethod]
     public async Task CanDoLittleThings() {
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanDoLittleThings));
         PutTogetherRunnerArguments("LittleThings", nameof(CanDoLittleThings),
             out string executableFullName, out string arguments, out Folder workingFolder);
         IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
@@ -56,6 +59,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
 
     [TestMethod]
     public async Task CanBuildTestAndCopy() {
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildTestAndCopy));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildTestAndCopy),
             out string executableFullName, out string arguments, out Folder workingFolder);
         IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
@@ -96,6 +100,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
 
     [TestMethod]
     public async Task CanBuildToTemp() {
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildToTemp));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildToTemp),
             out string executableFullName, out string arguments, out Folder workingFolder);
         IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
@@ -121,6 +126,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
 
     [TestMethod]
     public async Task CanBuildAndTestDebug() {
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildAndTestDebug));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildAndTestDebug),
             out string executableFullName, out string arguments, out Folder workingFolder);
         IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
@@ -150,6 +156,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
 
     [TestMethod]
     public async Task CanBuildAndTestRelease() {
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildAndTestRelease));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildAndTestRelease),
             out string executableFullName, out string arguments, out Folder workingFolder);
         IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
@@ -179,6 +186,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
 
     [TestMethod]
     public async Task CanBuildCsProjToTemp() {
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildCsProjToTemp));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildCsProjToTemp),
             out string executableFullName, out string arguments, out Folder workingFolder);
         IProcessRunner processRunner = Container.Resolve<IProcessRunner>();

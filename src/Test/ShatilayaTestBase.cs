@@ -5,6 +5,7 @@ using Aspenlaub.Net.GitHub.CSharp.Gitty;
 using Aspenlaub.Net.GitHub.CSharp.Gitty.Extensions;
 using Aspenlaub.Net.GitHub.CSharp.Gitty.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Gitty.TestUtilities;
+using Aspenlaub.Net.GitHub.CSharp.Krus.Components;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Extensions;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Interfaces;
@@ -24,7 +25,9 @@ public class ShatilayaTestBase {
         PakledTarget = new TestTargetFolder(nameof(ShatilayaContextTest), "Pakled");
         Container = new ContainerBuilder()
             .UseGittyTestUtilities()
-            .UseFusionNuclideProtchAndGitty("Shatilaya").Build();
+            .UseFusionNuclideProtchAndGitty("Shatilaya")
+            .UseKrus("Shatilaya")
+            .Build();
         Cleanup();
         const string url = "https://github.com/aspenlaub/Pakled.git";
         var errorsAndInfos = new ErrorsAndInfos();
