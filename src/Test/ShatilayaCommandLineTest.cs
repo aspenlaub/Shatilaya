@@ -48,7 +48,13 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
         Container.Resolve<IBugChaser>().MakeChaseLogEntry("Executing " + executableFullName);
         Container.Resolve<IBugChaser>().MakeChaseLogEntry("with argument/-s " + arguments);
         Container.Resolve<IBugChaser>().MakeChaseLogEntry("in working folder " + workingFolder.FullName);
-        await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, CancellationToken.None);
+        try {
+            await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, CancellationToken.None);
+        } catch (Exception ex) {
+            Container.Resolve<IBugChaser>().MakeChaseLogEntry(ex.Message);
+            throw;
+        }
+
         Container.Resolve<IBugChaser>().MakeChaseLogEntry("Executed " + executableFullName);
         Assert.That.ThereWereNoErrors(errorsAndInfos);
         List<string> expectedInfos = [
