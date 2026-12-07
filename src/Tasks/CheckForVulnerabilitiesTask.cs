@@ -27,7 +27,12 @@ public class CheckForVulnerabilitiesTask : AsyncFrostingTask<ShatilayaContext> {
         context.Container.Resolve<IBugChaser>().MakeChaseLogEntry("Executing " + _dotNetExecutableFileName);
         context.Container.Resolve<IBugChaser>().MakeChaseLogEntry("with argument/-s " + arguments);
         context.Container.Resolve<IBugChaser>().MakeChaseLogEntry("in working folder " + context.SolutionFolderWithinOrOutsideSrc.FullName);
-        await runner.RunProcessAsync(_dotNetExecutableFileName, arguments, context.SolutionFolderWithinOrOutsideSrc, errorsAndInfos, CancellationToken.None);
+        try {
+            await runner.RunProcessAsync(_dotNetExecutableFileName, arguments, context.SolutionFolderWithinOrOutsideSrc, errorsAndInfos, CancellationToken.None);
+        } catch (Exception ex) {
+            context.Container.Resolve<IBugChaser>().MakeChaseLogEntry(ex.Message);
+            throw;
+        }
         if (errorsAndInfos.Errors.Any()) {
             throw new Exception(errorsAndInfos.ErrorsToString());
         }
