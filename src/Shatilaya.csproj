@@ -46,6 +46,5 @@
   <ItemGroup>
     <PackageReference Include="Cake.Frosting" Version="7.0.0" />
     <PackageReference Include="Fusion" Version="2.0.2693.1203" />
-    <PackageReference Include="Krus" Version="2.0.2693.1053" />
   </ItemGroup>
 </Project>

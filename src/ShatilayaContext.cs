@@ -6,7 +6,6 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Aspenlaub.Net.GitHub.CSharp.Fusion;
 using Aspenlaub.Net.GitHub.CSharp.Gitty.Interfaces;
-using Aspenlaub.Net.GitHub.CSharp.Krus.Components;
 using Aspenlaub.Net.GitHub.CSharp.Nuclide.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Nuclide.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Entities;
@@ -55,7 +54,7 @@ public class ShatilayaContext(ICakeContext context) : FrostingContext(context) {
     public IOnlineLogic OnlineLogic = new OnlineLogic(new OnlineChecker());
 
     private readonly Lazy<IContainer> _Container
-        = new Lazy<IContainer>(() => new ContainerBuilder().UseFusionNuclideProtchAndGitty("Shatilaya").UseKrus("Shatilaya").Build());
+        = new Lazy<IContainer>(() => new ContainerBuilder().UseFusionNuclideProtchAndGitty("Shatilaya").Build());
 
     public IContainer Container => _Container.Value;
 
