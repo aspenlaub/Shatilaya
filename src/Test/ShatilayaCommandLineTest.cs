@@ -45,7 +45,11 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
             out string executableFullName, out string arguments, out Folder workingFolder);
         IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry("Executing " + executableFullName);
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry("with argument/-s " + arguments);
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry("in working folder " + workingFolder.FullName);
         await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, CancellationToken.None);
+        Container.Resolve<IBugChaser>().MakeChaseLogEntry("Executed " + executableFullName);
         Assert.That.ThereWereNoErrors(errorsAndInfos);
         List<string> expectedInfos = [
             "Verifying that the master branch", "Verifying that there are no uncommitted"
