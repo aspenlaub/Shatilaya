@@ -38,6 +38,10 @@ public class CheckForVulnerabilitiesTask : AsyncFrostingTask<ShatilayaContext> {
             throw new Exception(errorsAndInfos.ErrorsToString());
         }
 
+        foreach (string info in errorsAndInfos.Infos) {
+            context.Container.Resolve<IBugChaser>().MakeChaseLogEntry(info);
+        }
+
         var givenProjectInfos = errorsAndInfos.Infos.Where(i => i.Contains("given project", StringComparison.InvariantCultureIgnoreCase)).ToList();
         if (givenProjectInfos.Count == 0) {
             throw new Exception("Expected information messages regarding the 'given project'");
