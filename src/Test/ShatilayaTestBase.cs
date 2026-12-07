@@ -8,6 +8,7 @@ using Aspenlaub.Net.GitHub.CSharp.Gitty.TestUtilities;
 using Aspenlaub.Net.GitHub.CSharp.Krus.Components;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Extensions;
+using Aspenlaub.Net.GitHub.CSharp.Pegh.Helpers;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Skladasu.Entities;
 using Autofac;
@@ -42,6 +43,7 @@ public class ShatilayaTestBase {
         IFolder folder = new Folder(System.IO.Path.GetTempPath()).SubFolder("AspenlaubTemp").SubFolder(GetType().Name);
         if (folder.Exists()) {
             IFolderDeleter folderDeleter = Container.Resolve<IFolderDeleter>();
+            Wait.Until(() => folderDeleter.CanDeleteFolder(folder), TimeSpan.FromMinutes(1));
             folderDeleter.DeleteFolder(folder);
         }
 
