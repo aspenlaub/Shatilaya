@@ -24,6 +24,9 @@ public class CheckForVulnerabilitiesTask : AsyncFrostingTask<ShatilayaContext> {
         IProcessRunner runner = context.Container.Resolve<IProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         string arguments = $"list \"{context.SolutionFileFullNameWithinOrOutsideSrc}\" package --vulnerable --include-transitive";
+        context.Container.Resolve<IBugChaser>().MakeChaseLogEntry("Executing " + _dotNetExecutableFileName);
+        context.Container.Resolve<IBugChaser>().MakeChaseLogEntry("with argument/-s " + arguments);
+        context.Container.Resolve<IBugChaser>().MakeChaseLogEntry("in working folder " + context.SolutionFolderWithinOrOutsideSrc.FullName);
         await runner.RunProcessAsync(_dotNetExecutableFileName, arguments, context.SolutionFolderWithinOrOutsideSrc, errorsAndInfos, CancellationToken.None);
         if (errorsAndInfos.Errors.Any()) {
             throw new Exception(errorsAndInfos.ErrorsToString());
