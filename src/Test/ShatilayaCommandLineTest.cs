@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Aspenlaub.Net.GitHub.CSharp.Gitty.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Krus.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Extensions;
@@ -13,7 +14,6 @@ using Aspenlaub.Net.GitHub.CSharp.Skladasu.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Skladasu.Interfaces;
 using Autofac;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using IProcessRunner = Aspenlaub.Net.GitHub.CSharp.Gitty.Interfaces.IProcessRunner;
 
 namespace Aspenlaub.Net.GitHub.CSharp.Shatilaya.Test;
 
@@ -24,7 +24,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
         Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanCleanRestorePull));
         PutTogetherRunnerArguments("CleanRestorePull", nameof(CanCleanRestorePull),
             out string executableFullName, out string arguments, out Folder workingFolder);
-        IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
+        IModernProcessRunner processRunner = Container.Resolve<IModernProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, CancellationToken.None);
         Assert.That.ThereWereNoErrors(errorsAndInfos);
@@ -43,7 +43,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
         Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanDoLittleThings));
         PutTogetherRunnerArguments("LittleThings", nameof(CanDoLittleThings),
             out string executableFullName, out string arguments, out Folder workingFolder);
-        IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
+        IModernProcessRunner processRunner = Container.Resolve<IModernProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         Container.Resolve<IBugChaser>().MakeChaseLogEntry("Executing " + executableFullName);
         Container.Resolve<IBugChaser>().MakeChaseLogEntry("with argument/-s " + arguments);
@@ -72,7 +72,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
         Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildTestAndCopy));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildTestAndCopy),
             out string executableFullName, out string arguments, out Folder workingFolder);
-        IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
+        IModernProcessRunner processRunner = Container.Resolve<IModernProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, CancellationToken.None);
         Assert.That.ThereWereNoErrors(errorsAndInfos);
@@ -113,7 +113,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
         Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildToTemp));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildToTemp),
             out string executableFullName, out string arguments, out Folder workingFolder);
-        IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
+        IModernProcessRunner processRunner = Container.Resolve<IModernProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, CancellationToken.None);
         Assert.That.ThereWereNoErrors(errorsAndInfos);
@@ -139,7 +139,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
         Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildAndTestDebug));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildAndTestDebug),
             out string executableFullName, out string arguments, out Folder workingFolder);
-        IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
+        IModernProcessRunner processRunner = Container.Resolve<IModernProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, CancellationToken.None);
         Assert.That.ThereWereNoErrors(errorsAndInfos);
@@ -169,7 +169,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
         Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildAndTestRelease));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildAndTestRelease),
             out string executableFullName, out string arguments, out Folder workingFolder);
-        IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
+        IModernProcessRunner processRunner = Container.Resolve<IModernProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, CancellationToken.None);
         Assert.That.ThereWereNoErrors(errorsAndInfos);
@@ -199,7 +199,7 @@ public class ShatilayaCommandLineTest : ShatilayaTestBase {
         Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(CanBuildCsProjToTemp));
         PutTogetherRunnerArguments("LittleThings", nameof(CanBuildCsProjToTemp),
             out string executableFullName, out string arguments, out Folder workingFolder);
-        IProcessRunner processRunner = Container.Resolve<IProcessRunner>();
+        IModernProcessRunner processRunner = Container.Resolve<IModernProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, CancellationToken.None);
         Assert.That.ThereWereNoErrors(errorsAndInfos);

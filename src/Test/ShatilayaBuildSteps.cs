@@ -22,7 +22,6 @@ using NuGet.Common;
 using NuGet.Packaging;
 using NuGet.Protocol;
 using Reqnroll;
-using IProcessRunner = Aspenlaub.Net.GitHub.CSharp.Gitty.Interfaces.IProcessRunner;
 using Version = System.Version;
 
 // ReSharper disable UseRawString
@@ -458,7 +457,7 @@ public class ShatilayaBuildSteps {
         string arguments = string.IsNullOrEmpty(target)
             ? $"--repository {folder.FullName}"
             : $"--repository {folder.FullName} --target {target}";
-        IProcessRunner processRunner = _container.Resolve<IProcessRunner>();
+        IModernProcessRunner processRunner = _container.Resolve<IModernProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         await processRunner.RunProcessAsync(executableFullName, arguments, workingFolder, errorsAndInfos, cancellationToken);
         ShatilayaErrorsAndInfos.Infos.AddRange(errorsAndInfos.Infos);
