@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Aspenlaub.Net.GitHub.CSharp.Fusion;
 using Aspenlaub.Net.GitHub.CSharp.Gitty.Interfaces;
+using Aspenlaub.Net.GitHub.CSharp.Krus.Components;
 using Aspenlaub.Net.GitHub.CSharp.Nuclide.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Nuclide.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Entities;
@@ -54,7 +55,7 @@ public class ShatilayaContext(ICakeContext context) : FrostingContext(context) {
     public IOnlineLogic OnlineLogic = new OnlineLogic(new OnlineChecker());
 
     private readonly Lazy<IContainer> _Container
-        = new Lazy<IContainer>(() => FusionContainerBuilder.CreateContainerUsingFusionNuclideProtchAndGitty("Shatilaya"));
+        = new Lazy<IContainer>(() => new ContainerBuilder().UseFusionNuclideProtchAndGitty("Shatilaya").UseKrus("Shatilaya").Build());
 
     public IContainer Container => _Container.Value;
 
@@ -112,7 +113,7 @@ public class ShatilayaContext(ICakeContext context) : FrostingContext(context) {
         IFolder folder = RepositoryFolder.SubFolder("src");
         List<string> solutionFiles;
         if (Directory.Exists(folder.FullName)) {
-            solutionFiles = Directory.GetFiles(folder.FullName, wildcard).ToList();
+            solutionFiles = [.. Directory.GetFiles(folder.FullName, wildcard)];
             if (solutionFiles.Count == 1) {
                 return solutionFiles[0];
             }
@@ -120,7 +121,7 @@ public class ShatilayaContext(ICakeContext context) : FrostingContext(context) {
         if (!repositoryFolderIsAllowed) {
             throw new ArgumentException($"Solution file missing or not unique in {folder.FullName}");
         }
-        solutionFiles = Directory.GetFiles(RepositoryFolder.FullName, wildcard).ToList();
+        solutionFiles = [.. Directory.GetFiles(RepositoryFolder.FullName, wildcard)];
         return solutionFiles.Count == 1
             ? solutionFiles[0]
             : throw new ArgumentException($"Solution file missing or not unique in {folder.FullName}");
@@ -152,7 +153,7 @@ public class ShatilayaContext(ICakeContext context) : FrostingContext(context) {
 
         bool createAndPushPackages = true;
         if (SolutionSpecialSettingsDictionary.ContainsKey("CreateAndPushPackages")) {
-            string createAndPushPackagesText = SolutionSpecialSettingsDictionary["CreateAndPushPackages"].ToUpper();
+            string createAndPushPackagesText = SolutionSpecialSettingsDictionary["CreateAndPushPackages"].ToUpperInvariant();
             if (createAndPushPackagesText != "TRUE" && createAndPushPackagesText != "FALSE") {
                 throw new Exception("Setting CreateAndPushPackages must be true or false");
             }
@@ -163,7 +164,7 @@ public class ShatilayaContext(ICakeContext context) : FrostingContext(context) {
 
         bool produceReleaseCandidate = !createAndPushPackages;
         if (SolutionSpecialSettingsDictionary.ContainsKey("ProduceReleaseCandidate")) {
-            string produceReleaseCandidateText = SolutionSpecialSettingsDictionary["ProduceReleaseCandidate"].ToUpper();
+            string produceReleaseCandidateText = SolutionSpecialSettingsDictionary["ProduceReleaseCandidate"].ToUpperInvariant();
             if (produceReleaseCandidateText != "TRUE" && produceReleaseCandidateText != "FALSE") {
                 throw new Exception("Setting ProduceReleaseCandidate must be true or false");
             }

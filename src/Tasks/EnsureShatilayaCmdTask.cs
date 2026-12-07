@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Aspenlaub.Net.GitHub.CSharp.Krus.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Skladasu.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Skladasu.Extensions;
@@ -15,6 +16,7 @@ namespace Aspenlaub.Net.GitHub.CSharp.Shatilaya.Tasks;
 [TaskDescription("Create or update shatilaya.cmd")]
 public class EnsureShatilayaCmdTask : AsyncFrostingTask<ShatilayaContext> {
     public override async Task RunAsync(ShatilayaContext context) {
+        context.Container.Resolve<IBugChaser>().MakeChaseLogEntry(nameof(EnsureShatilayaCmdTask));
         var errorsAndInfos = new ErrorsAndInfos();
         IFolder shatilayaReleaseFolder = await context.Container.Resolve<IFolderResolver>().ResolveAsync("$(Shatilaya)", errorsAndInfos);
         if (errorsAndInfos.AnyErrors()) {
