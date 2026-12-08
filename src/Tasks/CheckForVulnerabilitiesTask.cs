@@ -19,7 +19,7 @@ public class CheckForVulnerabilitiesTask : AsyncFrostingTask<ShatilayaContext> {
 
     public override async Task RunAsync(ShatilayaContext context) {
         context.Log.Information($"Checking {context.SolutionFolderWithinOrOutsideSrc} for vulnerabilities");
-        IModernProcessRunner runner = context.Container.Resolve<IModernProcessRunner>();
+        IProcessRunner runner = context.Container.Resolve<IProcessRunner>();
         var errorsAndInfos = new ErrorsAndInfos();
         string arguments = $"list \"{context.SolutionFileFullNameWithinOrOutsideSrc}\" package --vulnerable --include-transitive";
         await runner.RunProcessAsync(_dotNetExecutableFileName, arguments, context.SolutionFolderWithinOrOutsideSrc, errorsAndInfos, CancellationToken.None);
