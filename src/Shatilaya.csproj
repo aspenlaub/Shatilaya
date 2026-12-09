@@ -45,6 +45,6 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Cake.Frosting" Version="7.0.0" />
-    <PackageReference Include="Fusion" Version="2.0.2694.1285" />
+    <PackageReference Include="Fusion" Version="2.0.2695.369" />
   </ItemGroup>
 </Project>
