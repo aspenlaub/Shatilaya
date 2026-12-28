@@ -41,10 +41,16 @@ public class ShatilayaTestBase {
     [TestCleanup]
     public void Cleanup() {
         IFolder folder = new Folder(System.IO.Path.GetTempPath()).SubFolder("AspenlaubTemp").SubFolder(GetType().Name);
-        if (folder.Exists()) {
-            IFolderDeleter folderDeleter = Container.Resolve<IFolderDeleter>();
-            Wait.Until(() => folderDeleter.CanDeleteFolder(folder), TimeSpan.FromMinutes(1));
-            folderDeleter.DeleteFolder(folder);
+        IFolderDeleter folderDeleter = Container.Resolve<IFolderDeleter>();
+        for (int i = 0; i < 4 && folder.Exists(); i++) {
+            try {
+                Wait.Until(() => folderDeleter.CanDeleteFolder(folder), TimeSpan.FromMinutes(1));
+                folderDeleter.DeleteFolder(folder);
+            } catch {
+                // ignored
+            }
+
+            Thread.Sleep(TimeSpan.FromSeconds(4));
         }
 
         if (!PakledTarget.Exists()) {

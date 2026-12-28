@@ -3,7 +3,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Aspenlaub.Net.GitHub.CSharp.Fusion;
 using Aspenlaub.Net.GitHub.CSharp.Krus.Components;
-using Aspenlaub.Net.GitHub.CSharp.Krus.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Entities;
 using Aspenlaub.Net.GitHub.CSharp.Pegh.Interfaces;
 using Aspenlaub.Net.GitHub.CSharp.Shatilaya.Components;
@@ -26,7 +25,7 @@ public class SolutionCakeConverterTest {
         var fileNames = Directory.GetFiles(folderName, "solution.cake", SearchOption.AllDirectories).ToList();
         folderName = (await container.Resolve<IFolderResolver>().ResolveAsync("$(GitHub-PkgBranchTest)", errorsAndInfos)).FullName + '\\';
         Assert.IsEmpty(errorsAndInfos.Errors, errorsAndInfos.ErrorsToString());
-        fileNames.AddRange(Directory.GetFiles(folderName, "solution.cake", SearchOption.AllDirectories).ToList());
+        fileNames.AddRange([.. Directory.GetFiles(folderName, "solution.cake", SearchOption.AllDirectories)]);
         foreach (string fileName in fileNames) {
             errorsAndInfos = new ErrorsAndInfos();
             var folder = new Folder(fileName.Substring(0, fileName.LastIndexOf('\\')));
