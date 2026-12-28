@@ -15,15 +15,15 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'" />
   <ItemGroup>
-    <PackageReference Include="Cake.Bridge.DependencyInjection.Testing" Version="2026.12.9.968" />
+    <PackageReference Include="Cake.Bridge.DependencyInjection.Testing" Version="2026.12.11.979" />
     <PackageReference Include="coverlet.collector" Version="10.1.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Krus" Version="2.0.2694.1259" />
+    <PackageReference Include="Krus" Version="2.0.2714.546" />
     <PackageReference Include="Reqnroll.MSTest" Version="3.3.4" />
     <PackageReference Include="Reqnroll.Tools.MsBuild.Generation" Version="3.3.4" />
-    <PackageReference Include="Seoa" Version="2.0.2693.497" />
+    <PackageReference Include="Seoa" Version="2.0.2714.501" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Shatilaya.csproj" />
